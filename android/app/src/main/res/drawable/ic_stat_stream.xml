@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- phone outline with a "cast" arc -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7,2h8a2,2 0,0 1,2 2v6h-2V5H7v14h4v2H7a2,2 0,0 1,-2 -2V4a2,2 0,0 1,2 -2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M13,22v-2a2,2 0,0 1,2 2zM13,18v-2a6,6 0,0 1,6 6h-2a4,4 0,0 0,-4 -4zM13,14v-2a10,10 0,0 1,10 10h-2a8,8 0,0 0,-8 -8z" />
+</vector>

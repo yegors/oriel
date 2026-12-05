@@ -1,0 +1,27 @@
+# Node / build
+node_modules/
+web/dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+*.log
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/**/build/
+android/local.properties
+android/.idea/
+android/captures/
+android/.cxx/
+android/**/.cxx/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Built APK copies
+dist/
+*.apk

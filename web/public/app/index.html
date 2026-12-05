@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e0e0f" />
+    <title>Tesla Phone for Android</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/app/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-head">
+        <a class="brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6.75" y="2.75" width="10.5" height="18.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M10.5 18h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span>Tesla Phone</span>
+        </a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="title">
+          <p class="eyebrow">For Android</p>
+          <h1 id="title">Your phone, on the car's&nbsp;screen.</h1>
+          <p class="lead">See and control your Android phone from your Tesla's touchscreen, with sound. Video keeps playing for passengers, even on the move.</p>
+
+          <a id="download" class="btn btn-primary" href="/tesla-phone.apk" download="tesla-phone.apk">
+            <span id="download-label">Download APK</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v10"/><path d="m8 11 4 4 4-4"/><path d="M6 19h12"/></svg>
+          </a>
+          <p id="meta" class="meta">Android 10 or newer</p>
+          <p id="unavailable" class="notice hidden">The APK isn't on this server yet. Build it from the repo (see README) and redeploy.</p>
+
+          <div id="hash" class="hash hidden">
+            <span class="hash-label">SHA-256</span>
+            <code id="sha" class="hash-value"></code>
+          </div>
+        </section>
+
+        <section class="setup" aria-labelledby="setup-title">
+          <p class="eyebrow">Setup</p>
+          <h2 id="setup-title">Once, on a Samsung Galaxy</h2>
+          <p class="sub">Other Android phones are similar.</p>
+          <ol class="setup-steps">
+            <li>
+              <span class="step-n">01</span>
+              <div>
+                <h3>Turn off Auto Blocker</h3>
+                <p>Settings → Security and privacy → <b>Auto Blocker</b> → Off. Turn it back on after installing if you like.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-n">02</span>
+              <div>
+                <h3>Install</h3>
+                <p>Tap <b>Download APK</b>, open the file, allow <b>Install unknown apps</b> when asked, then tap Install.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-n">03</span>
+              <div>
+                <h3>Allow restricted settings</h3>
+                <p>Settings → Apps → Tesla Phone → <b>⋮</b> → <b>Allow restricted settings</b>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-n">04</span>
+              <div>
+                <h3>Turn on touch control</h3>
+                <p>Settings → Accessibility → Installed apps → <b>Tesla Phone</b> → On. This lets the car screen tap and type on your phone.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-n">05</span>
+              <div>
+                <h3>Keep it running</h3>
+                <p>Settings → Apps → Tesla Phone → Battery → <b>Unrestricted</b>.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="then">
+            <h3>Then pair</h3>
+            <p>Open <b id="site-host">this site</b> in your Tesla's browser. In the app, tap <b>Scan QR</b> and point it at the car screen.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-foot">No accounts. The picture goes straight from your phone to the car, encrypted end to end.</footer>
+    </div>
+  </body>
+</html>

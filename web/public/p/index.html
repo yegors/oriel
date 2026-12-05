@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e0e0f" />
+    <title>Tesla Phone — open the app</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/pair.js" defer></script>
+  </head>
+  <body>
+    <div class="page page-narrow">
+      <header class="site-head">
+        <a class="brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6.75" y="2.75" width="10.5" height="18.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M10.5 18h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span>Tesla Phone</span>
+        </a>
+      </header>
+
+      <main class="pair">
+        <p class="eyebrow">Pairing</p>
+        <h1>Scan this from inside the&nbsp;app.</h1>
+        <p class="lead">This code pairs your phone with the car's screen. Open <b>Tesla Phone</b>, tap <b>Scan QR</b>, and scan the car screen again.</p>
+
+        <div id="manual" class="manual" hidden>
+          <span class="manual-label">Or type it in</span>
+          <span id="code" class="big-code"></span>
+        </div>
+
+        <p class="small">Codes last 60 seconds. If this one has expired, the car screen already shows a new one.</p>
+
+        <div class="divider"></div>
+
+        <p class="no-app">Don't have the app yet?</p>
+        <a class="btn" href="/app">
+          Get the Android app
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </main>
+    </div>
+  </body>
+</html>

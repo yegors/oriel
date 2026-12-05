@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Phone body (inside the 66dp safe zone) -->
+    <path
+        android:fillColor="#FFF2F3F5"
+        android:pathData="M42,30h24a4,4 0,0 1,4 4v40a4,4 0,0 1,-4 4h-24a4,4 0,0 1,-4 -4v-40a4,4 0,0 1,4 -4z" />
+    <path
+        android:fillColor="#FF15171C"
+        android:pathData="M42,35h24v36h-24z" />
+    <!-- Red "T" on the screen -->
+    <path
+        android:fillColor="#FFE82127"
+        android:pathData="M45,42h18v4h-7v18h-4v-18h-7z" />
+</vector>

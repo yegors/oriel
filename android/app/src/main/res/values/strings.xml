@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tesla Phone</string>
+    <string name="accessibility_label">Tesla Phone remote control</string>
+    <string name="accessibility_description">Lets the Tesla screen control this phone. Touches, keys and text from the car are injected only while a streaming session you started in the Tesla Phone app is active; at all other times this service ignores input and does nothing.</string>
+
+    <string name="tagline">Mirror and control this phone from your Tesla\'s browser.</string>
+    <string name="section_server">Server</string>
+    <string name="server_hint">tesla-phone.example.workers.dev</string>
+    <string name="server_invalid">Enter a host name only, e.g. tesla-phone.example.workers.dev (no https://, no path).</string>
+
+    <string name="section_setup">Setup</string>
+    <string name="setup_accessibility">Accessibility service</string>
+    <string name="setup_microphone">Microphone (needed for internal audio)</string>
+    <string name="setup_notifications">Notifications</string>
+    <string name="status_ok">Ready</string>
+    <string name="status_missing">Not enabled</string>
+    <string name="status_not_needed">Not needed</string>
+    <string name="action_open_settings">Open</string>
+    <string name="action_grant">Grant</string>
+    <string name="accessibility_hint">Accessibility option greyed out (\"Restricted setting\")? Open App info, tap the three-dot menu (top right), choose \"Allow restricted settings\", then enable Tesla Phone under Accessibility &gt; Installed apps. Tap here to open App info.</string>
+
+    <string name="section_connect">Connect</string>
+    <string name="action_scan">Scan QR code</string>
+    <string name="or_enter_code">or type the 6-digit code shown in the car</string>
+    <string name="code_hint">000000</string>
+    <string name="action_connect">Connect</string>
+
+    <string name="section_status">Status</string>
+    <string name="action_stop">Stop</string>
+
+    <string name="notif_channel">Streaming</string>
+    <string name="notif_title">Streaming to Tesla screen</string>
+    <string name="notif_text">Your screen and audio are being shared.</string>
+</resources>

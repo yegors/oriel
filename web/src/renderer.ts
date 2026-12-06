@@ -41,6 +41,10 @@ export class Renderer {
   /** Total frames painted (for the debug fps counter). */
   framesDrawn = 0;
   onFirstFrame: () => void = () => {};
+  /** Frames handed to us by the track processor (before painting). */
+  framesReceived = 0;
+  /** Last rendering error, for the connecting diagnostics. */
+  lastError = "";
 
   private ctx: CanvasRenderingContext2D;
   private gen = 0;
@@ -56,6 +60,7 @@ export class Renderer {
   private reader: ReadableStreamDefaultReader<VideoFrame> | null = null;
   private video: VideoWithRvfc | null = null;
   private firstFrameSeen = false;
+  private track: MediaStreamTrack | null = null;
 
   constructor(private canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
@@ -85,20 +90,46 @@ export class Renderer {
 
   setTrack(track: MediaStreamTrack): void {
     this.stop();
+    this.track = track;
     const gen = ++this.gen;
-    if (trackProcessorAvailable()) {
+    if (trackProcessorAvailable() && new URLSearchParams(location.search).get("render") !== "video") {
       try {
         this.startProcessor(track, gen);
         return;
       } catch (err) {
         console.warn("MediaStreamTrackProcessor failed, using video fallback", err);
+        this.lastError = `track processor: ${errText(err)}`;
       }
     }
     this.startVideoFallback(track, gen);
   }
 
+  /**
+   * Switch from the track processor to the hidden-<video> path, keeping the same track.
+   * Used when frames are decoded but the processor never delivers them. Returns false if
+   * there is nothing to switch.
+   */
+  fallbackToVideo(): boolean {
+    const track = this.track;
+    if (!track || this.path !== "track-processor" || track.readyState === "ended") return false;
+    const hintW = this.hintW;
+    const hintH = this.hintH;
+    this.stop();
+    this.track = track;
+    this.hintW = hintW;
+    this.hintH = hintH;
+    this.startVideoFallback(track, ++this.gen);
+    return true;
+  }
+
+  get trackState(): string {
+    if (!this.track) return "none";
+    return `${this.track.readyState}${this.track.muted ? ", muted" : ""}`;
+  }
+
   stop(): void {
     this.gen++;
+    this.track = null;
     if (this.rafId) cancelAnimationFrame(this.rafId);
     this.rafId = 0;
     this.reader?.cancel().catch(() => {});
@@ -115,6 +146,8 @@ export class Renderer {
     this.path = "none";
     this.srcW = this.srcH = this.hintW = this.hintH = 0;
     this.firstFrameSeen = false;
+    this.framesReceived = 0;
+    this.lastError = "";
     this.clear();
   }
 
@@ -196,13 +229,20 @@ export class Renderer {
             value.close();
             break;
           }
+          this.framesReceived++;
           this.pending?.close();
           this.pending = value;
           this.onAnimationFrame(); // paint now; no rAF wait
         }
+        if (gen === this.gen) this.lastError = "track processor stream ended";
       } catch (err) {
-        if (gen === this.gen) console.warn("video reader stopped", err);
+        if (gen === this.gen) {
+          console.warn("video reader stopped", err);
+          this.lastError = `track processor: ${errText(err)}`;
+        }
       }
+      // The processor died before showing anything: try the <video> path instead.
+      if (gen === this.gen && !this.firstFrameSeen) this.fallbackToVideo();
     })();
   }
 
@@ -226,7 +266,10 @@ export class Renderer {
     v.playsInline = true;
     v.autoplay = true;
     v.srcObject = new MediaStream([track]);
-    v.play().catch((err) => console.warn("fallback video play() failed", err));
+    v.play().catch((err) => {
+      console.warn("fallback video play() failed", err);
+      if (gen === this.gen) this.lastError = `video play(): ${errText(err)}`;
+    });
     this.video = v;
     this.path = "video-fallback";
 
@@ -256,4 +299,9 @@ export class Renderer {
       this.rafId = requestAnimationFrame(loop);
     }
   }
+}
+
+function errText(err: unknown): string {
+  if (err instanceof Error) return `${err.name}: ${err.message}`;
+  return String(err);
 }

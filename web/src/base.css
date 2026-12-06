@@ -1,0 +1,442 @@
+/*
+ * Oriel — the shared design system: fonts, tokens, controls and the lit QR tile.
+ * Imported by the screen page (style.css) and the download page (app.css).
+ *
+ * Gallery minimalism: a near-black wall, one source of light (the QR tile, lit by the WebGL
+ * light field in lightfield.ts), and a strict type system:
+ *   Geist (variable) for everything you read, thin at display sizes;
+ *   Geist Mono for labels, numbers and specs;
+ *   Instrument Serif, italic, only for the wordmark and one accent phrase per heading.
+ * Hairlines instead of boxes, one warm accent, motion that is slow and masked. Every font is
+ * self-hosted (strict CSP).
+ */
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --surface-2: #1a1a1a;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --text: #f3f1ed;
+  --text-2: rgba(243, 241, 237, 0.62);
+  --text-3: rgba(243, 241, 237, 0.4);
+  --accent: #f1b46e;
+  --glow: #f7dcb2;
+  --danger: #e5604a;
+  --paper: #f4f2ee;
+
+  --font: "Geist", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, system-ui, sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: "Geist Mono", "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --pad: clamp(20px, 4.5vw, 72px);
+  --max: 1240px;
+  --radius: 16px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+  --slow: 480ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.5 var(--font);
+  font-feature-settings: "ss01" 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 1px solid var(--text-2);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------ controls */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 240ms var(--ease),
+    transform 240ms var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  border-color: transparent;
+  background: var(--paper);
+  color: #0a0a0a;
+  box-shadow:
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 18px 50px -18px rgba(247, 220, 178, 0.45);
+}
+
+/* A text button: no box, just a quiet label. Generous hit area via padding. */
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 200ms var(--ease);
+}
+
+.link-btn:active {
+  color: var(--text);
+}
+
+.link-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-2);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: color 200ms var(--ease);
+}
+
+.nav-link:hover,
+.nav-link:active {
+  color: var(--text);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 240ms var(--ease),
+    border-color 240ms var(--ease);
+}
+
+.pill:hover,
+.pill:active {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(241, 180, 110, 0.5);
+  animation: breathe 2.8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 0 rgba(241, 180, 110, 0);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 0 5px rgba(241, 180, 110, 0.14);
+  }
+}
+
+
+/* ------------------------------------------------------- shared page parts */
+
+.light {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: var(--light, 1);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.corners {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--max);
+  justify-self: center;
+  min-height: 52px;
+}
+
+.secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.secure svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--glow);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 36px);
+}
+
+.nav-strong {
+  gap: 6px;
+  color: var(--text);
+}
+
+.nav-strong svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 240ms var(--ease);
+}
+
+.nav-strong:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.qr-panel {
+  --w: clamp(168px, min(20vw, 34vh), 264px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.window {
+  position: relative;
+  width: var(--w);
+  height: var(--w);
+}
+
+.tile {
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--w) * 0.05);
+  border-radius: calc(var(--w) * 0.09);
+  background: var(--paper);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 40px 80px -36px rgba(0, 0, 0, 0.95),
+    0 0 120px -24px rgba(247, 220, 178, 0.35);
+}
+
+/* Ring offset 0.05w, radius 0.14w: the path in the SVG is drawn for exactly that geometry. */
+.timer {
+  position: absolute;
+  left: calc(var(--w) * -0.05);
+  top: calc(var(--w) * -0.05);
+  width: calc(var(--w) * 1.1);
+  height: calc(var(--w) * 1.1);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.timer path {
+  fill: none;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.timer-track {
+  stroke: var(--line);
+}
+
+.timer-run {
+  stroke: var(--glow);
+  stroke-linecap: round;
+  stroke-dasharray: 0 1;
+  opacity: 0.85;
+  transition:
+    stroke-dasharray 260ms linear,
+    opacity var(--slow) var(--ease);
+}
+
+.window-label {
+  margin: calc(var(--w) * 0.05 + 18px) 0 0;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.qr {
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--slow) var(--ease);
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qr.faded {
+  opacity: 0.12;
+}
+
+.qr.swap {
+  opacity: 0;
+  transition: none;
+}
+

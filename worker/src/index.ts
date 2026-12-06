@@ -1,5 +1,5 @@
 /**
- * Tesla Phone signaling Worker. See docs/PROTOCOL.md (the contract).
+ * Oriel signaling Worker. See docs/PROTOCOL.md (the contract).
  *
  * Routes handled here (everything else is a static asset, see wrangler.jsonc):
  *   GET /healthz       -> "ok"

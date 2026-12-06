@@ -24,6 +24,9 @@ const MAX_DC_BUFFER = 256 * 1024;
 
 type LowLatencyReceiver = RTCRtpReceiver & { jitterBufferTarget?: number | null; playoutDelayHint?: number };
 
+/** Video codec the screen asks for in its answer. "auto" keeps the phone's order (H.264 first). */
+export type CodecPref = "auto" | "vp8" | "h264";
+
 export class Session {
   readonly pc: RTCPeerConnection;
   readonly dc: RTCDataChannel;
@@ -37,10 +40,15 @@ export class Session {
   private audioReceiver: RTCRtpReceiver | null = null;
   private videoReceiver: RTCRtpReceiver | null = null;
   private avOffsetMs = 0;
+  /** True once the phone's first offer arrived (it only sends one after screen-share consent). */
+  offerReceived = false;
+  /** True once a remote video track was added. */
+  hasVideoTrack = false;
 
   constructor(
     iceServers: RTCIceServer[],
     private cb: SessionCallbacks,
+    private codecPref: CodecPref = "auto",
   ) {
     this.pc = new RTCPeerConnection({ iceServers, bundlePolicy: "max-bundle" });
     this.dc = this.pc.createDataChannel("control", { negotiated: true, id: 0, ordered: true });
@@ -65,6 +73,7 @@ export class Session {
 
     this.pc.ontrack = (e) => {
       if (e.track.kind === "video") {
+        this.hasVideoTrack = true;
         this.videoReceiver = e.receiver;
         this.applyAvOffset();
         this.cb.onVideoTrack(e.track);
@@ -158,10 +167,13 @@ export class Session {
     if (this.ended) return;
     if (!this.connectTimer && !this.everConnected) {
       this.connectTimer = window.setTimeout(() => {
-        if (!this.everConnected) this.end("Couldn't connect to the phone");
+        if (!this.everConnected)
+          this.end("Couldn't reach the phone. Put the car on the phone's hotspot, or set up TURN (see README).");
       }, CONNECT_TIMEOUT_MS);
     }
+    this.offerReceived = true;
     await this.pc.setRemoteDescription({ type: "offer", sdp });
+    this.applyCodecPref();
     const queued = this.pendingIce;
     this.pendingIce = [];
     for (const c of queued) await this.addIce(c);
@@ -169,6 +181,26 @@ export class Session {
     answer.sdp = enableOpusStereo(answer.sdp ?? "");
     await this.pc.setLocalDescription(answer);
     this.cb.signal({ t: "answer", sdp: this.pc.localDescription?.sdp ?? answer.sdp });
+  }
+
+  /**
+   * The answer's codec list decides what the phone encodes. With a preference set, answer with
+   * only that codec (plus its rtx/red/fec helpers) so the phone has to use it.
+   */
+  private applyCodecPref(): void {
+    if (this.codecPref === "auto") return;
+    const want = this.codecPref === "vp8" ? "video/vp8" : "video/h264";
+    try {
+      const caps = RTCRtpReceiver.getCapabilities?.("video")?.codecs ?? [];
+      const helper = (m: string) => /\/(rtx|red|ulpfec|flexfec)/i.test(m);
+      const picked = caps.filter((c) => c.mimeType.toLowerCase() === want || helper(c.mimeType));
+      if (!picked.some((c) => c.mimeType.toLowerCase() === want)) return; // not supported here: keep defaults
+      for (const t of this.pc.getTransceivers()) {
+        if (t.receiver.track.kind === "video" && typeof t.setCodecPreferences === "function") t.setCodecPreferences(picked);
+      }
+    } catch (err) {
+      console.warn("setCodecPreferences failed; keeping the phone's codec order", err);
+    }
   }
 
   private async addIce(c: RTCIceCandidateInit): Promise<void> {

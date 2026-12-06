@@ -1,126 +1,150 @@
-# Tesla Phone
+<div align="center">
 
-Mirror and fully control an Android phone from the Tesla touchscreen, including YouTube and X with audio, even while the car is moving.
+# Oriel
 
-Open the site in the car's browser, then scan the QR code with the app. The phone's screen appears on the car screen, and touches on the car screen drive the phone. No accounts and no stored data. A session lasts as long as the app is streaming.
+**Your phone, on any screen.**
 
-> **Living document.** Update the status table and the test log whenever something lands or gets verified. Details: [phases](docs/PHASES.md) · [decisions](docs/DECISIONS.md) · [architecture & security](docs/ARCHITECTURE.md) · [protocol](docs/PROTOCOL.md) · [testing](docs/TESTING.md)
+See, touch and hear your Android phone on any screen with a browser:<br />
+a car's touchscreen, a TV, a laptop. Nothing to install on the screen.
 
-## Status
+[**oriel.show**](https://oriel.show) · [Get the app](https://oriel.show/app) · [How it works](#how-it-works) · [Build it yourself](docs/DEVELOPMENT.md)
 
-**Phase 1 (MVP): deployed at https://tesla-phone.moist-gerbil.workers.dev. Awaiting the first on-device and in-car test.**
+[![CI](https://github.com/yegors/oriel/actions/workflows/ci.yml/badge.svg)](https://github.com/yegors/oriel/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f7dcb2.svg)](LICENSE)
+![Android 10+](https://img.shields.io/badge/Android-10%2B-9bd3a5.svg)
+![iPhone](https://img.shields.io/badge/iPhone-not%20this%20time-555.svg)
 
-| Area | State | Notes |
-|---|---|---|
-| Pairing (60 s single-use code, QR, rate limit) | ✅ local | 32-check integration test against `wrangler dev` |
-| Signaling (Worker + Durable Object) | ✅ deployed | Live smoke test passed: headers, Origin 403, pair, relay, bye, no code reuse |
-| Screen page: canvas video (no `<video>`) | ✅ works | Confirmed on the phone. v2: painted on arrival, 60 fps, no screencast mode (D15) |
-| Screen page: audio | ✅ works | v2: native element path, unsynced streams + **Sync** offset in the toolbar (D14) |
-| Screen page: touch / toolbar / keyboard bridge | 🧪 | Touch verified with a fake phone; keyboard untested |
-| Session survives signaling drops while P2P is up | 🧪 | [PROTOCOL §3.1](docs/PROTOCOL.md) |
-| Android APK (debug + release, arm64) | ✅ works | Download at `/app` on the site |
-| Welcome screen, `/app`, `/p`, session rail | 🧪 | Minimalist redesign (D17). Checked from 360 to 1920 px wide |
-| Android: screen capture → WebRTC (H.264, 864×1872 on S25) | 🧪 | Own capturer, rotation-safe (D10) |
-| Android: internal audio | 🧪 | Reflection swap into WebRTC (D11). Riskiest piece |
-| Android: touch / keys / text via AccessibilityService | 🧪 | Live strokes follow the finger (v2, D16) |
-| TURN relay (only needed off-hotspot) | 🧪 optional | Needs a Cloudflare TURN key |
-| iOS | ⏸ later | View-only is the realistic target |
+<br />
 
-Legend: ✅ verified · 🧪 built, not yet verified on device · 🔜 next · ⏸ later
+<img src="docs/images/hero.png" alt="A car touchscreen mirroring an Android phone playing a video, with a finger scrubbing the timeline on the car screen. In front, the phone runs the Oriel app, showing Sharing your screen." width="100%" />
 
-### Known risks to check first
-- Internal audio on the S25 (YouTube, X). If it's silent, check `adb logcat -s TeslaPhone`.
-- The "Lock" key may end the session if Android stops screen sharing on lock.
-- A keyboard opened automatically when the phone focuses a field may not pop up on Tesla. The Keyboard button always works.
+</div>
 
-### What's next
-1. First real test: desk, then car parked, then moving (see [TESTING.md](docs/TESTING.md))
-2. Fix whatever that test turns up
-3. Phase 2: live dragging, quality presets, auto-reconnect ([PHASES.md](docs/PHASES.md))
+<br />
 
-### Test log
-| Date | Setup | Result |
-|---|---|---|
-| 2026-12-04 | Live deploy, scripted smoke test (no phone) | ✅ Pairing, relay, expiry, security headers |
-| 2026-12-04 | First real use with the S25 | ✅ Works. Video laggy, A/V out of sync, welcome screen overlapped → fixed in v2 (D14–D16), needs retest |
+## What it is
 
-## Repo layout
+Open **oriel.show** on any screen. Scan the code with the Oriel app on your phone. Your phone appears on that screen, with sound, and you can use it right there: tap, swipe, scroll, type.
+
+No account, no cables, no pairing history. The picture goes straight from your phone to the screen, encrypted end to end. Our server only introduces the two devices and then stays out of the way.
+
+It started as a way to use a phone on a Tesla's touchscreen, whose browser blocks video while the car moves, which is why Oriel never uses a `<video>` element. It works just as well on a TV with a browser, a borrowed laptop or a projector.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/screen-pairing.jpg" alt="The pairing screen at oriel.show: a six-digit code, a QR code lit like a window, and the word Oriel carved into the wall." /></td>
+    <td width="50%"><img src="docs/images/screen-get-app.jpg" alt="The download page: Android first. For once." /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>The screen: a code and a QR, nothing else to do</sub></td>
+    <td align="center"><sub>The download page at <a href="https://oriel.show/app">oriel.show/app</a></sub></td>
+  </tr>
+</table>
+
+## Highlights
+
+- **Any screen with a browser.** A car, a TV, a laptop. Nothing to install there, ever.
+- **Use it, don't just watch it.** Touch, multi-touch, long press, scrolling that follows your finger, typing with the screen's own keyboard.
+- **Sound included.** Whatever your phone is playing, in stereo, with a sync control if a speaker adds delay.
+- **Built for cars.** The picture is painted on a canvas instead of a `<video>` element, the thing car browsers block while driving.
+- **Private by design.** Peer to peer, end-to-end encrypted, no accounts, nothing stored, no analytics.
+- **Open source.** The app, the page and the server are all in this repository.
+
+## Get started
+
+1. **Install the app.** On your Android phone, open [oriel.show/app](https://oriel.show/app) and download Oriel. The page walks you through the one-time setup: allowing the install, and turning on touch control.
+2. **Open oriel.show on the screen.** In a car, join the car to your phone's hotspot first for the smoothest picture.
+3. **Scan and share.** In the app, tap **Scan the code**, point it at the screen, choose **Entire screen**, then **Start**.
+
+That's it. To finish, tap **Stop** on the phone or **Disconnect** on the screen.
+
+## Where it works
+
+| | |
+|---|---|
+| **Android 10 or newer** | ✅ The full thing: picture, sound, touch and typing. |
+| **iPhone** | ❌ Usually it's Android that waits. Not this time. iOS lets an app broadcast its screen but never lets another device touch it, so there's no iPhone app. A look-but-don't-touch version may come later. |
+| **The screen** | ✅ Any modern browser. Tested on Tesla's in-car browser and desktop Chrome. |
+
+## Good to know
+
+- **Some apps stay black or silent.** Banking and streaming apps that block screen capture (Netflix, for example) show black, and apps that opt out of audio capture stay quiet. That's Android protecting them, and it's expected.
+- **Fastest on one network.** Put both devices on the same Wi-Fi, or the screen on your phone's hotspot. Over mobile data Oriel relays through Cloudflare when it has to, still encrypted end to end.
+- **The toolbar on the screen** has Back, Home, Recents, Notifications, Keyboard, Volume, Sync and Disconnect. Add `?toolbar=right` to the address to move it to the right.
+- **Stay safe.** If you're driving, Oriel is for your passengers, or for when you're parked.
+
+## How it works
 
 ```
-web/          Screen page (vanilla TS + Vite) → web/dist, served as static assets
-worker/       Cloudflare Worker + PairingRoom Durable Object (signaling only)
-android/      Android app (Kotlin): MediaProjection + libwebrtc + AccessibilityService
-docs/         Phases, decisions, architecture, protocol, testing
-wrangler.jsonc
+  Phone (Oriel app)  ──── WebRTC, peer to peer, DTLS-SRTP ────  Screen (any browser)
+          │                                                            │
+          └────── WebSocket ──►  Cloudflare Worker + Durable Object  ◄──┘
+                                 (signaling only: a 60 s, one-time code)
 ```
 
-## Deploy the site (Cloudflare)
+1. The screen asks the server for a six-digit code. It lives for 60 seconds and works once.
+2. The app scans it and joins the same room. The server passes the WebRTC handshake between exactly two devices, then burns the code.
+3. The phone captures its screen with the hardware video encoder (H.264, up to 60 fps) and the sound it's playing (Opus stereo). It never sends the microphone.
+4. Touches on the screen travel back over a data channel. On the phone, an accessibility service replays them as live strokes.
 
-Requires Node 20+ and a Cloudflare account. The Workers free plan is enough.
+The full story, with the security model, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The wire format is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
-```bash
-npm install
-```
+## Privacy and security
 
-```bash
-npx wrangler login
-```
+Oriel holds screen capture and touch control over your phone, so it's built to be boring to attack:
 
-```bash
-npm run deploy
-```
+- Media and input flow **peer to peer**, encrypted with DTLS-SRTP. The relay, when it's needed, only ever sees ciphertext.
+- Codes are **random, single use and rate limited**, and expire after 60 seconds.
+- The app only accepts codes from **its own server**, and **ignores all input unless you're sharing**. Android shows its screen-sharing indicator the whole time.
+- The site runs a **strict Content Security Policy**: no third-party code, no inline scripts, no trackers, fonts self-hosted.
+- **Nothing is stored.** No accounts, no database. Each pairing room deletes itself when it closes.
 
-Wrangler prints your URL, e.g. `https://tesla-phone.<your-subdomain>.workers.dev`. That host goes into the app.
+Found a problem? Please report it privately; see [SECURITY.md](SECURITY.md).
 
-**Optional TURN relay**, needed only when the car and phone are on different networks (car LTE + phone cellular) and can't connect directly:
-1. Cloudflare dashboard → Realtime → TURN Server → create a key.
-2. Store the key ID and API token as secrets:
+## FAQ
 
-```bash
-npx wrangler secret put TURN_KEY_ID
-```
+<details>
+<summary><b>Why isn't it on Google Play?</b></summary>
+<br />
+Play restricts apps that use accessibility services for remote control, which is exactly how Oriel taps and types on your phone. So it's distributed directly, with the SHA-256 of every build published on the download page. You can also <a href="docs/DEVELOPMENT.md#build-the-android-app">build it yourself</a>.
+</details>
 
-```bash
-npx wrangler secret put TURN_KEY_API_TOKEN
-```
+<details>
+<summary><b>Why does it need accessibility access?</b></summary>
+<br />
+It's the only way stock Android lets an app tap and type on behalf of another device, without root. Oriel uses it only while a session is running, and you can see exactly what it does in <a href="android/app/src/main/java/show/oriel/InputService.kt"><code>InputService.kt</code></a>.
+</details>
 
-Local development: `npm run dev` (http://localhost:8787).
+<details>
+<summary><b>Why does it ask for the microphone?</b></summary>
+<br />
+Android requires the microphone permission to capture the audio other apps are playing. Oriel swaps the microphone recording for playback capture before anything is sent, and stays silent if that swap fails. Your microphone is never transmitted.
+</details>
 
-## Build the Android app
+<details>
+<summary><b>Does my screen go through your server?</b></summary>
+<br />
+No. The server only relays the short handshake that lets the two devices find each other. When a direct connection is impossible, the stream goes through Cloudflare's TURN relay, which carries encrypted packets it cannot read.
+</details>
 
-Requires JDK 17 and an Android SDK (platform 35). On this Mac they're installed via Homebrew:
-`JAVA_HOME=/opt/homebrew/opt/openjdk@17`, SDK at `/opt/homebrew/share/android-commandlinetools`.
+<details>
+<summary><b>Can I run my own server?</b></summary>
+<br />
+Yes. It's one Cloudflare Worker on the free plan. <a href="docs/DEVELOPMENT.md">docs/DEVELOPMENT.md</a> covers deploying it and building an app that points at your host.
+</details>
 
-A prebuilt APK is at `dist/tesla-phone.apk`, with `tesla-phone.moist-gerbil.workers.dev` already set as its server. To point it at a different host:
+## Project status
 
-1. Put your deployed host in `android/gradle.properties` → `signalHost=tesla-phone.<your-subdomain>.workers.dev`.
-2. Build:
+Oriel is young (v0.2). It has been tested with a Samsung Galaxy S25 on a Tesla and on desktop Chrome. Playback in a moving car and the keyboard bridge still need real-world testing, and other phones and screens should work but haven't been tried yet. Reports are very welcome. What's next is in the [roadmap](docs/ROADMAP.md), and what changed is in the [changelog](CHANGELOG.md).
 
-```bash
-cd android && JAVA_HOME=/opt/homebrew/opt/openjdk@17 ./gradlew assembleDebug
-```
+## Contributing
 
-The APK lands at `android/app/build/outputs/apk/debug/app-debug.apk`.
+Bug reports, device reports and pull requests are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Everything about building, running and deploying lives in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
-Install it on the phone with any of:
-- Quick Share, Google Drive or email: open the file on the phone.
-- USB with USB debugging on: `/opt/homebrew/share/android-commandlinetools/platform-tools/adb install -r android/app/build/outputs/apk/debug/app-debug.apk`
+## License
 
-Samsung-specific setup (Auto Blocker, restricted settings for accessibility, battery) is in [TESTING.md](docs/TESTING.md#0-one-time-phone-setup-samsung-galaxy-s25).
+[MIT](LICENSE). The bundled typefaces, Geist and Instrument Serif, are under the SIL Open Font License.
 
-## Using it
+<br />
 
-1. Tesla: connect to your phone's hotspot (recommended), then open the browser at your site.
-2. Phone: open **Tesla Phone** → **Scan QR** (or type the code) → choose **Entire screen** → Start.
-3. Use the car screen like the phone. The side toolbar has Back / Home / Recents / Notifications / Keyboard / Volume / Disconnect.
-4. To end the session, tap Stop in the phone notification or Disconnect on the car screen.
-
-Add `?debug=1` to the URL for live stats, and `?toolbar=right` to move the toolbar to the right side.
-
-## Security in one paragraph
-
-Media and input go peer to peer over WebRTC (DTLS-SRTP, end-to-end encrypted). Cloudflare only brokers the handshake and never sees the stream. Pairing codes are random, valid for 60 s, single use, and rate limited. The app accepts QR codes only for its configured server. Remote input is ignored unless a session is active. The page ships a strict CSP with no third-party scripts. Full threat table: [ARCHITECTURE.md](docs/ARCHITECTURE.md#security-model).
-
-## Safety
-
-The in-motion video block exists to protect the driver. This project is for passengers, or for use while parked.
+<div align="center"><sub>An oriel is a window that leans out from a wall.</sub></div>

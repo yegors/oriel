@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="description" content="Get Oriel for Android. Your phone on any screen with a browser: see it, touch it, hear it. Peer to peer, no accounts." />
+    <title>Get Oriel</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" src="/src/app.ts"></script>
+  </head>
+  <body class="app-page">
+    <canvas id="light" class="light" aria-hidden="true"></canvas>
+
+    <div class="page">
+      <!-- ================================================================ hero -->
+      <section class="app-hero">
+        <p class="wall-word" aria-hidden="true">Oriel</p>
+
+        <header class="corners">
+          <a class="nav-link nav-back" href="/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Pair a screen
+          </a>
+          <nav class="topnav">
+            <a class="nav-link" href="/#how">How it works</a>
+          </nav>
+        </header>
+
+        <div class="app-main">
+          <div class="app-copy">
+            <p class="eyebrow">Get Oriel</p>
+            <h1>Android first.<br /><em>For once.</em></h1>
+            <p class="lead">Your Android phone, on any screen with a browser. See it, touch it, hear it. Nothing to install on the screen and nothing to sign up for.</p>
+
+            <div class="dl">
+              <a id="download" class="btn btn-primary" href="/oriel.apk" download="oriel.apk">
+                <span id="download-label">Download for Android</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v10"/><path d="m8 11 4 4 4-4"/><path d="M6 19h12"/></svg>
+              </a>
+              <p id="meta" class="meta">Android 10 or newer</p>
+            </div>
+            <p id="unavailable" class="notice hidden">The APK isn't on this server yet. Build it from the repo (see README) and redeploy.</p>
+            <p id="ios-note" class="notice hidden">You're on an iPhone. For once, you're the one waiting. Open this page on an Android phone instead.</p>
+          </div>
+
+          <div id="qr-panel" class="qr-panel app-qr">
+            <div id="qr-card" class="window">
+              <div class="tile">
+                <div id="qr" class="qr" role="img" aria-label="QR code: open this page on your phone"></div>
+              </div>
+            </div>
+            <p class="window-label">Scan with your phone's camera</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ platforms -->
+      <section class="platforms reveal" aria-labelledby="platforms-title">
+        <div class="section-head">
+          <p class="eyebrow">Where it runs</p>
+          <h2 id="platforms-title">One phone, <em>any screen.</em></h2>
+        </div>
+
+        <div class="plat-grid">
+          <article class="plat">
+            <p class="badge badge-yes"><i></i>Available</p>
+            <h3>Android</h3>
+            <p>Android 10 or newer. The whole thing: picture, sound, touch and typing.</p>
+            <ul class="ticks">
+              <li>Screen up to 60 fps</li>
+              <li>Internal audio, in stereo</li>
+              <li>Tap, swipe, pinch, type</li>
+            </ul>
+          </article>
+
+          <article class="plat plat-no">
+            <p class="badge badge-no"><i></i>Not available</p>
+            <h3>iPhone</h3>
+            <p class="spicy">Usually it's Android that waits. <em>Not this time.</em></p>
+            <p>iOS will happily broadcast your screen, but it never lets another device touch it. Half a remote isn't Oriel, so there's no iPhone app. A look-but-don't-touch version may come later.</p>
+          </article>
+
+          <article class="plat">
+            <p class="badge badge-yes"><i></i>Any browser</p>
+            <h3>The screen</h3>
+            <p>A car's touchscreen, a TV with a real browser, a laptop. Open <b class="site-host">oriel.show</b> and scan. Nothing to install.</p>
+            <ul class="ticks">
+              <li>Built to keep playing in a moving car</li>
+              <li>No account, no pairing history</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================== verify -->
+      <section id="hash" class="verify reveal hidden" aria-labelledby="verify-title">
+        <div class="section-head">
+          <p class="eyebrow">Verify</p>
+          <h2 id="verify-title">Check before <em>you install.</em></h2>
+          <p class="sub">Oriel is sideloaded, so here is the fingerprint of this exact build. Compare it with the file you downloaded, or <a href="https://github.com/yegors/oriel" target="_blank" rel="noopener noreferrer">build it yourself from the source</a>.</p>
+        </div>
+        <div class="hash-card">
+          <span class="hash-label">SHA-256</span>
+          <code id="sha" class="hash-value"></code>
+        </div>
+      </section>
+
+      <!-- =============================================================== setup -->
+      <section class="setup reveal" aria-labelledby="setup-title">
+        <div class="section-head">
+          <p class="eyebrow">Setup</p>
+          <h2 id="setup-title">Five minutes, <em>once.</em></h2>
+          <p class="sub">Shown for a Samsung Galaxy. Other Android phones are similar.</p>
+        </div>
+        <ol class="setup-steps">
+          <li>
+            <span class="step-n">01</span>
+            <h3>Turn off Auto Blocker</h3>
+            <p>Settings → Security and privacy → <b>Auto Blocker</b> → Off. Turn it back on after installing if you like.</p>
+          </li>
+          <li>
+            <span class="step-n">02</span>
+            <h3>Install</h3>
+            <p>Tap <b>Download</b>, open the file, allow <b>Install unknown apps</b> when asked, then tap Install.</p>
+          </li>
+          <li>
+            <span class="step-n">03</span>
+            <h3>Allow restricted settings</h3>
+            <p>Settings → Apps → Oriel → <b>⋮</b> → <b>Allow restricted settings</b>.</p>
+          </li>
+          <li>
+            <span class="step-n">04</span>
+            <h3>Turn on touch control</h3>
+            <p>Settings → Accessibility → Installed apps → <b>Oriel</b> → On. This lets the other screen tap and type on your phone, and only while you're sharing.</p>
+          </li>
+          <li>
+            <span class="step-n">05</span>
+            <h3>Keep it running</h3>
+            <p>Settings → Apps → Oriel → Battery → <b>Unrestricted</b>.</p>
+          </li>
+          <li class="step-then">
+            <span class="step-n">→</span>
+            <h3>Then pair</h3>
+            <p>Open <b class="site-host">this site</b> on the screen you want to use. In the app, tap <b>Scan</b> and point it at that screen.</p>
+          </li>
+        </ol>
+      </section>
+
+      <footer class="site-foot">
+        <span class="wordmark">Oriel</span>
+        <span class="foot-note">No accounts, nothing stored. The picture goes straight from your phone to the screen, encrypted end to end.</span>
+        <a class="nav-link" href="https://github.com/yegors/oriel" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+      </footer>
+    </div>
+  </body>
+</html>

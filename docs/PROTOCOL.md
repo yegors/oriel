@@ -90,7 +90,7 @@ The signaling socket goes over the internet even when the media path is local (c
 
 - Phone adds one **video** track (screen capture) and one **audio** track (internal playback audio), `sendonly`.
 - **Separate stream ids** (`phone-video`, `phone-audio`), so the receiver does **not** lip-sync them. Each plays as early as possible, and the screen corrects the remaining skew with a user-set A/V offset (positive = delay audio by that many ms through the audio receiver's `jitterBufferTarget`, negative = delay video). See DECISIONS D14.
-- Video: not marked as screencast (realtime mode). Up to 60 fps, long edge ≤ 1920 px. Degradation preference `MAINTAIN_FRAMERATE`. Bitrate min/start/max 1 / 5 / 10 Mbps. Codec preference **H.264** (hardware), then VP8.
+- Video: not marked as screencast (realtime mode). Up to 60 fps, long edge ≤ 1920 px. Degradation preference `MAINTAIN_FRAMERATE`. Bitrate min/start/max 1 / 5 / 10 Mbps. Codec preference **H.264** (hardware), then VP8. The screen may answer with **VP8 only** (`?codec=vp8`, or automatically after H.264 failed to decode), which makes the phone encode VP8. No app change is needed.
 - Audio: the phone munges the Opus fmtp to `stereo=1;sprop-stereo=1;maxaveragebitrate=128000;minptime=10` and adds `a=ptime:10` (10 ms frames). The screen's answer also asks for stereo.
 - The screen renders video **without a `<video>` element** (see `docs/ARCHITECTURE.md`): `MediaStreamTrackProcessor` → `VideoFrame` → `<canvas>`, painted as soon as each frame is decoded. Audio plays through an off-DOM `Audio()` element (native WebRTC path, lowest latency). It falls back to Web Audio if that element is refused or paused, or when forced with `?audio=webaudio`. Both receivers start with `jitterBufferTarget = 0`.
 

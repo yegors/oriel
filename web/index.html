@@ -5,68 +5,204 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0e0e0f" />
-    <title>Tesla Phone</title>
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="description" content="Oriel puts your phone on any screen with a browser. Scan a code, see it, touch it, hear it. Peer-to-peer, no accounts." />
+    <title>Oriel</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <main id="app">
       <section id="waiting" class="view welcome" data-qr="pair">
-        <header class="topbar">
-          <div class="brand">
-            <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="6.75" y="2.75" width="10.5" height="18.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.5" />
-              <path d="M10.5 18h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            <span>Tesla Phone</span>
-          </div>
-          <button id="get-app-toggle" class="link-btn" type="button" aria-controls="qr-panel">
-            <span id="get-app-label">Get the app</span>
-            <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v10"/><path d="m8 11 4 4 4-4"/><path d="M6 19h12"/></svg>
-          </button>
-        </header>
+        <canvas id="light" class="light" aria-hidden="true"></canvas>
 
-        <!-- Shown first when this page is opened on a phone. -->
-        <div id="phone-intro" class="phone-intro hidden">
-          <p class="eyebrow">For Android</p>
-          <h1>Your phone, on&nbsp;the&nbsp;car's&nbsp;screen.</h1>
-          <p class="lead">Install the app on this phone. Then open this site in your Tesla's browser to pair.</p>
-          <a class="btn btn-primary" href="/app">Get the app</a>
-          <button id="show-pairing" class="link-btn" type="button">Show the pairing code instead</button>
-        </div>
+        <!-- ============================================================ hero: pairing -->
+        <div class="hero">
+          
+          <!-- Fallback for screens without WebGL; otherwise the light field carves this into the wall. -->
+          <p class="wall-word" aria-hidden="true">Oriel</p>
 
-        <div id="welcome-main" class="welcome-main">
-          <div class="pair-info">
-            <p class="eyebrow"><i class="live-dot" aria-hidden="true"></i>Pairing code</p>
-            <div id="code" class="code" aria-live="polite">––– –––</div>
-            <div class="countdown" aria-hidden="true"><div id="countdown-bar" class="countdown-bar"></div></div>
-            <p id="status" class="status">Getting a code…</p>
-            <ol class="steps">
-              <li><span class="step-n">01</span><span>Open <b>Tesla Phone</b> on your phone</span></li>
-              <li><span class="step-n">02</span><span>Scan the code, or type it in</span></li>
-              <li><span class="step-n">03</span><span>Choose <b>Entire screen</b>, then <b>Start</b></span></li>
-            </ol>
+          <!-- Shown first when this page is opened on a phone. -->
+          <div id="phone-intro" class="phone-intro hidden">
+            <p class="eyebrow">Oriel for Android</p>
+            <h1>Your phone,<br /><em>on any screen.</em></h1>
+            <p class="lead">Install Oriel on this phone. Then open <b class="site-host">this site</b> on the screen you want to use (a car, a TV, a laptop) and scan its code.</p>
+            <a class="btn btn-primary" href="/app">Download for Android</a>
+            <button id="show-pairing" class="link-btn" type="button">Show the pairing code instead</button>
           </div>
 
-          <div class="rule" aria-hidden="true"></div>
-
-          <div id="qr-panel" class="qr-panel">
-            <div id="qr-card" class="qr-card">
-              <div id="qr" class="qr" role="img" aria-label="Pairing QR code"></div>
+          <div id="welcome-main" class="welcome-main">
+            <div class="pair-info">
+              <header class="intro">
+                <h1>Your phone, <em>on this screen.</em></h1>
+                <p class="intro-lead">Oriel mirrors your Android phone here, with sound and touch. It streams peer to peer, encrypted end to end, with no account.</p>
+              </header>
+              <p class="eyebrow code-label"><i class="live-dot" aria-hidden="true"></i>Pairing code</p>
+              <div id="code" class="code" aria-live="polite"><span class="code-half">–––</span><span class="code-half">–––</span></div>
+              <p id="status" class="status">Getting a code…</p>
+              <ol class="welcome-foot steps">
+                <li><span class="step-n">01</span><span><b>Open Oriel</b> on your phone</span></li>
+                <li><span class="step-n">02</span><span><b>Scan</b> the code, or type it</span></li>
+                <li><span class="step-n">03</span><span><b>Share</b> your entire screen</span></li>
+              </ol>
+              <nav class="more" aria-label="More">
+                <a id="get-app-toggle" class="more-link" href="/app">No app yet? <b>Get Oriel for Android</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <a class="more-link" href="#how">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+              </nav>
             </div>
-            <p id="qr-caption" class="qr-caption">Scan in the <b>Tesla Phone</b> app</p>
-            <p id="qr-url" class="qr-url hidden"></p>
-            <button id="qr-back" class="link-btn hidden" type="button">
-              <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
-              Back to pairing
-            </button>
+
+            <div id="qr-panel" class="qr-panel">
+              <div id="qr-card" class="window">
+                <svg class="timer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="timer-track" pathLength="1" d="M50 .5H87.27A12.23 12.23 0 0 1 99.5 12.73V87.27A12.23 12.23 0 0 1 87.27 99.5H12.73A12.23 12.23 0 0 1 .5 87.27V12.73A12.23 12.23 0 0 1 12.73 .5Z" />
+                  <path id="countdown-bar" class="timer-run" pathLength="1" d="M50 .5H87.27A12.23 12.23 0 0 1 99.5 12.73V87.27A12.23 12.23 0 0 1 87.27 99.5H12.73A12.23 12.23 0 0 1 .5 87.27V12.73A12.23 12.23 0 0 1 12.73 .5Z" />
+                </svg>
+                <div class="tile">
+                  <div id="qr" class="qr" role="img" aria-label="Pairing QR code"></div>
+                </div>
+              </div>
+              <p id="window-label" class="window-label">Scan with Oriel</p>
+              <p id="qr-caption" class="qr-caption hidden"></p>
+              <p id="qr-url" class="qr-url hidden"></p>
+              <button id="qr-back" class="link-btn hidden" type="button">
+                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+                Back to pairing
+              </button>
+            </div>
           </div>
+
         </div>
 
-        <footer class="welcome-foot">
-          <span>For the smoothest picture, join the car to your phone's hotspot.</span>
-        </footer>
+        <!-- ============================================================ how it works -->
+        <article id="how" class="how">
+          <header class="how-head reveal">
+            <p class="eyebrow">How it works</p>
+            <h2>Peer to peer,<br /><em>by design.</em></h2>
+            <p class="how-lede">Your screen travels straight from the phone to the display you're looking at. The server only introduces the two, and then it stays out of the way.</p>
+          </header>
+
+          <figure class="diagram reveal" aria-label="The phone and the screen meet through a signaling server, then stream to each other directly.">
+            <div class="node node-edge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19.5 8v8L12 20.5 4.5 16V8z"/><path d="M4.5 8 12 12.5 19.5 8M12 12.5v8"/></svg>
+              <b>Signaling</b>
+              <span>Cloudflare Worker + Durable Object</span>
+            </div>
+            <div class="wire wire-left" aria-hidden="true"><i>WSS</i></div>
+            <div class="wire wire-right" aria-hidden="true"><i>WSS</i></div>
+
+            <div class="node node-phone">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.5 18.25h3"/></svg>
+              <b>Phone</b>
+              <span>Oriel for Android</span>
+            </div>
+            <div class="p2p" aria-hidden="true">
+              <span class="p2p-label">WebRTC<span class="p2p-direct"> · direct</span></span>
+              <div class="p2p-line">
+                <span class="pk pk-1"></span><span class="pk pk-2"></span><span class="pk pk-3"></span>
+                <span class="pk pk-back"></span>
+              </div>
+              <span class="p2p-sub">DTLS-SRTP, end to end</span>
+            </div>
+            <div class="node node-screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="4.25" width="18.5" height="12.5" rx="1.8"/><path d="M9 20.25h6M12 16.75v3.5"/></svg>
+              <b>Screen</b>
+              <span>Any modern browser</span>
+            </div>
+            <figcaption class="diagram-key">
+              <span><i class="key-dot key-video"></i>Picture and sound, phone to screen</span>
+              <span><i class="key-dot key-touch"></i>Touch and keys, screen to phone</span>
+            </figcaption>
+          </figure>
+
+          <ol class="flow">
+            <li class="reveal">
+              <span class="flow-n">01</span>
+              <h3>Rendezvous</h3>
+              <p>The screen opens a WebSocket to the edge and gets a six-digit code from a Durable Object named after that code. It lives for 60 seconds, works once, and joins are rate-limited per IP.</p>
+              <p class="spec">Worker · Durable Object · Hibernation API</p>
+            </li>
+            <li class="reveal">
+              <span class="flow-n">02</span>
+              <h3>Handshake</h3>
+              <p>The app scans the code and joins the same room. The room relays the SDP offer, the answer and ICE candidates between exactly two sockets, then burns the code.</p>
+              <p class="spec">SDP · ICE · STUN · TURN fallback</p>
+            </li>
+            <li class="reveal">
+              <span class="flow-n">03</span>
+              <h3>Stream</h3>
+              <p>The phone captures its display and encodes it on the hardware video encoder. Audio is what the phone is playing, captured before it reaches the speaker. The microphone is never sent.</p>
+              <p class="spec">MediaProjection · H.264 · Opus stereo</p>
+            </li>
+            <li class="reveal">
+              <span class="flow-n">04</span>
+              <h3>Control</h3>
+              <p>Touches on the screen become normalized coordinates on a data channel. On the phone, an accessibility service replays them as live, continued strokes, so scrolling and dragging follow your finger.</p>
+              <p class="spec">RTCDataChannel · dispatchGesture</p>
+            </li>
+          </ol>
+
+          <section class="specs reveal" aria-label="Technical details">
+            <div class="spec-cell">
+              <h4>Video</h4>
+              <p class="spec-big">60<small>fps</small></p>
+              <p>Hardware H.264, VP8 fallback. Up to 1920 px on the long edge, 1–10 Mbps adaptive. Frame rate is kept over resolution.</p>
+            </div>
+            <div class="spec-cell">
+              <h4>Audio</h4>
+              <p class="spec-big">128<small>kbps</small></p>
+              <p>Opus stereo in 10 ms frames, captured from the phone's playback. A sync control trims audio against picture.</p>
+            </div>
+            <div class="spec-cell">
+              <h4>Rendering</h4>
+              <p class="spec-big">0<small>&lt;video&gt;</small></p>
+              <p>Frames come off the track with MediaStreamTrackProcessor and paint straight to a canvas as they decode. No video element, which is what car browsers block while moving.</p>
+            </div>
+            <div class="spec-cell">
+              <h4>Privacy</h4>
+              <p class="spec-big">0<small>accounts</small></p>
+              <p>No sign-up and no database. Codes and session details are never logged, and each room deletes itself when it closes.</p>
+            </div>
+            <div class="spec-cell">
+              <h4>Pairing</h4>
+              <p class="spec-big">60<small>s</small></p>
+              <p>Codes are random, single use and rate-limited. The app accepts codes only from its own server, and input works only during a session.</p>
+            </div>
+            <div class="spec-cell">
+              <h4>Networks</h4>
+              <p class="spec-big">E2E<small>even relayed</small></p>
+              <p>Direct when the networks allow it, through Cloudflare TURN when they don't. Either way the relay sees only ciphertext. Fastest on one Wi-Fi or the phone's hotspot.</p>
+            </div>
+          </section>
+
+          <section class="source reveal" aria-labelledby="source-title">
+            <div class="source-copy">
+              <p class="eyebrow">Open source</p>
+              <h2 id="source-title">Don't take our word for it. <em>Read the code.</em></h2>
+              <p class="how-lede">Everything that touches your phone is public: the Android app, this page and the signaling server. Audit it, build it yourself, or run your own.</p>
+            </div>
+            <a class="source-card" href="https://github.com/yegors/oriel" target="_blank" rel="noopener noreferrer">
+              <svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              <span class="source-name"><b>yegors/oriel</b><small>github.com/yegors/oriel</small></span>
+              <svg class="source-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </section>
+
+          <footer class="site-foot">
+            <span class="brand brand-sm">
+              <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.5 13.6h4.9V21H6.5zM12.6 13.6h4.9V21h-4.9zM6.5 12.4v-1.9a5.5 5.5 0 0 1 4.9-5.467V12.4zM12.6 5.033a5.5 5.5 0 0 1 4.9 5.467v1.9h-4.9z" fill="currentColor" />
+              </svg>
+              <span class="wordmark">Oriel</span>
+            </span>
+            <span class="foot-note">An oriel is a window that leans out from a wall.</span>
+            <nav class="foot-links">
+              <a class="nav-link" href="https://github.com/yegors/oriel" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="nav-link" href="/app">Get the app</a>
+            </nav>
+          </footer>
+        </article>
       </section>
 
       <section id="session" class="view hidden">
@@ -74,8 +210,19 @@
         <div id="stage" class="stage">
           <canvas id="screen" class="screen"></canvas>
           <div id="connecting" class="connecting">
-            <div class="spinner" aria-hidden="true"></div>
-            <p id="connecting-text">Connecting…</p>
+            <div class="connect-glow" aria-hidden="true"></div>
+            <div class="connect-card">
+              <div class="connect-head">
+                <div class="spinner" aria-hidden="true"></div>
+                <p id="connecting-text" class="connect-title">Connecting…</p>
+              </div>
+              <p id="connect-detail" class="connect-detail"></p>
+              <ol id="connect-steps" class="connect-steps"></ol>
+              <pre id="connect-diag" class="connect-diag"></pre>
+              <div class="connect-actions">
+                <button id="connect-retry" class="connect-btn" type="button">Cancel</button>
+              </div>
+            </div>
           </div>
           <button id="sound-pill" class="sound-pill hidden" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h4l5-4v13l-5-4h-4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>

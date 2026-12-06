@@ -2,7 +2,7 @@
 
 ```
 ┌──────────────┐   WSS (signaling only)    ┌───────────────────────────┐     WSS     ┌──────────────────┐
-│ Android app  │ ────────────────────────► │ CF Worker + Durable Object│ ◄────────── │ Tesla browser    │
+│ Android app  │ ────────────────────────► │ CF Worker + Durable Object│ ◄────────── │ Screen browser   │
 │ (android/)   │                           │ PairingRoom (worker/)     │             │ page (web/)      │
 └──────┬───────┘                           └───────────────────────────┘             └────────┬─────────┘
        │                                                                                       │
@@ -24,12 +24,13 @@ Wire formats live in [PROTOCOL.md](PROTOCOL.md). Why things are the way they are
 - **TURN** (optional): Cloudflare Realtime TURN. Credentials are minted by the Worker only at pairing time, with a 24 h TTL.
 
 ### Screen page (`web/src`)
-- Waiting view: a big code, a QR code (`https://<host>/p/<code>`) and a countdown. A new code is fetched automatically when it expires.
-- Paired view: a full-screen `<canvas>` plus a side toolbar (Back, Home, Recents, Notifications, Keyboard, Vol±, Disconnect).
-- **Video never touches a `<video>` element.** The Tesla browser blocks video playback while driving. The remote video track goes through `MediaStreamTrackProcessor`, which yields `VideoFrame`s that are drawn onto the canvas. A hidden `<video>` → canvas path exists only as a fallback, and Tesla may block it.
-- **Audio** goes through `AudioContext` (Web Audio), plus a muted detached `Audio()` sink to work around a Chromium quirk.
+- Waiting view: a short explanation, a big code, a QR code (`https://<host>/p/<code>`) and a countdown traced around it. A new code is fetched automatically when it expires. Behind it, a WebGL light field (`lightfield.ts`) draws window light through blinds with the wordmark carved into the wall; it renders at half resolution, caps at 30 fps and stops completely during a session. Below the fold, "How it works".
+- Download page (`web/app/`, `/app`): platforms, the APK with its SHA-256, and setup steps.
+- Paired view: a full-screen `<canvas>` plus a side toolbar (Back, Home, Recents, Notifications, Keyboard, Vol±, Sync, Disconnect).
+- **Video never touches a `<video>` element.** Car browsers (Tesla's, for one) block video playback while driving. The remote video track goes through `MediaStreamTrackProcessor`, which yields `VideoFrame`s that are drawn onto the canvas. A hidden `<video>` → canvas path exists only as a fallback, and Tesla may block it.
+- **Audio** plays through an off-DOM `Audio()` element (the native WebRTC path, lowest latency), falling back to Web Audio if that element is refused. Video and audio are deliberately not lip-synced; the Sync control sets the offset (D14).
 - **Input**: pointer events on the canvas are mapped to normalized coordinates inside the letterboxed video and sent over the data channel.
-- **Keyboard**: a hidden `<input>` gets focus when the phone reports an editable field is focused, which opens the Tesla's on-screen keyboard. Typed characters are forwarded as text messages.
+- **Keyboard**: a hidden `<input>` gets focus when the phone reports an editable field is focused, which opens the screen's on-screen keyboard. Typed characters are forwarded as text messages.
 - `?debug=1` shows a stats overlay: fps, bitrate, codec, RTT, candidate type and render path.
 
 ### Android app (`android/`)
@@ -51,9 +52,11 @@ Wire formats live in [PROTOCOL.md](PROTOCOL.md). Why things are the way they are
 
 ## Networking
 
-**Recommended: join the Tesla to the phone's hotspot.** The WebRTC path is then local Wi-Fi: lowest latency, no TURN, and no mobile data spent on the mirror itself. Only YouTube's own download uses data.
+**Recommended: put both devices on one network**, for example the screen on the phone's hotspot. Most browsers then connect directly over the local network: the lowest latency, no relay, and no mobile data spent on the mirror itself.
 
-On the car's own LTE, the stream goes phone uplink → internet → car. That path needs TURN when both sides sit behind carrier-grade NAT, and it is subject to uplink limits.
+**Tesla's browser can't reach peers on the local network** (see the field log in [TESTING.md](TESTING.md#field-log)), so with a Tesla the stream always goes through the TURN relay, even on shared Wi-Fi. The hotspot still keeps that path short and avoids carrier NAT.
+
+On mobile data with no shared network, the stream goes phone uplink → internet → screen. That path needs TURN when both sides sit behind carrier-grade NAT, and it's limited by the phone's uplink.
 
 ## Security model
 
@@ -68,4 +71,4 @@ On the car's own LTE, the stream goes phone uplink → internet → car. That pa
 | TURN quota abuse | Credentials are minted only after a successful pairing, with a 24 h TTL. |
 | Data retention | None. No accounts, no database. DO state is ephemeral and deleted on close, and codes and SDP are never logged. |
 
-Residual risk: whoever holds the paired browser tab fully controls the phone. Only pair with screens you can see. A compromised signaling server could in theory man-in-the-middle the connection. Short-code verification of the DTLS fingerprints is a possible later hardening step (see PHASES.md).
+Residual risk: whoever holds the paired browser tab fully controls the phone. Only pair with screens you can see. A compromised signaling server could in theory man-in-the-middle the connection. Short-code verification of the DTLS fingerprints is a possible later hardening step (see the [roadmap](ROADMAP.md)).

@@ -25,10 +25,10 @@ export function qrSvg(text: string): SVGSVGElement {
   const bg = document.createElementNS(SVG_NS, "rect");
   bg.setAttribute("width", String(n));
   bg.setAttribute("height", String(n));
-  bg.setAttribute("fill", "#fff");
+  bg.setAttribute("fill", "#f4f2ee");
   const path = document.createElementNS(SVG_NS, "path");
   path.setAttribute("d", d);
-  path.setAttribute("fill", "#000");
+  path.setAttribute("fill", "#0a0a0a");
   svg.append(bg, path);
   return svg;
 }

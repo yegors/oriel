@@ -1,0 +1,58 @@
+name: Bug or device report
+description: Something didn't work, or you want to tell us how Oriel ran on your setup.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Security problems go through [private reporting](https://github.com/yegors/oriel/security/advisories/new), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Samsung Galaxy S25, Android 15 (One UI 7)
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Screen and browser
+      placeholder: Tesla Model 3 browser / desktop Chrome 131 / LG webOS TV
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: Network
+      options:
+        - Screen on the phone's hotspot
+        - Same Wi-Fi
+        - Different networks (mobile data, car LTE)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: In the app, or the date you downloaded it from oriel.show/app.
+  - type: textarea
+    id: debug
+    attributes:
+      label: Connecting screen or debug overlay
+      description: A photo of the connecting screen when it fails, or the overlay from `?debug=1`, says exactly where it stopped. Logs from `adb logcat -s Oriel` help too.
+  - type: dropdown
+    id: result
+    attributes:
+      label: For device reports, how did it go overall?
+      options:
+        - Works well
+        - Works, with problems
+        - Doesn't work

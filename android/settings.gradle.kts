@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TeslaPhone"
+rootProject.name = "Oriel"
 include(":app")

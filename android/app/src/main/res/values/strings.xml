@@ -1,35 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Tesla Phone</string>
-    <string name="accessibility_label">Tesla Phone remote control</string>
-    <string name="accessibility_description">Lets the Tesla screen control this phone. Touches, keys and text from the car are injected only while a streaming session you started in the Tesla Phone app is active; at all other times this service ignores input and does nothing.</string>
+    <string name="app_name">Oriel</string>
+    <string name="accessibility_label">Oriel remote control</string>
+    <string name="accessibility_description">Lets the screen you paired with control this phone. Touches, keys and text from that screen are injected only while a sharing session you started in the Oriel app is active; at all other times this service ignores input and does nothing.</string>
 
-    <string name="tagline">Mirror and control this phone from your Tesla\'s browser.</string>
+    <string name="tagline_a">Your phone,</string>
+    <string name="tagline_b">on any screen.</string>
+    <!-- %1$s = the configured server host. HTML, so the host can be bold. -->
+    <string name="lead">Open &lt;b&gt;%1$s&lt;/b&gt; on the screen you want to use: a car, a TV, a laptop. Then scan its code.</string>
+
     <string name="section_server">Server</string>
-    <string name="server_hint">tesla-phone.example.workers.dev</string>
-    <string name="server_invalid">Enter a host name only, e.g. tesla-phone.example.workers.dev (no https://, no path).</string>
+    <string name="server_hint">oriel.show</string>
+    <string name="server_invalid">Enter a host name only, e.g. oriel.show (no https://, no path).</string>
 
     <string name="section_setup">Setup</string>
-    <string name="setup_accessibility">Accessibility service</string>
-    <string name="setup_microphone">Microphone (needed for internal audio)</string>
+    <string name="setup_accessibility">Touch control</string>
+    <string name="setup_accessibility_why">Lets the screen tap and type on this phone</string>
+    <string name="setup_microphone">Internal audio</string>
+    <string name="setup_microphone_why">Android files this under Microphone. Only your phone\'s own sound is sent.</string>
     <string name="setup_notifications">Notifications</string>
-    <string name="status_ok">Ready</string>
-    <string name="status_missing">Not enabled</string>
-    <string name="status_not_needed">Not needed</string>
-    <string name="action_open_settings">Open</string>
-    <string name="action_grant">Grant</string>
-    <string name="accessibility_hint">Accessibility option greyed out (\"Restricted setting\")? Open App info, tap the three-dot menu (top right), choose \"Allow restricted settings\", then enable Tesla Phone under Accessibility &gt; Installed apps. Tap here to open App info.</string>
+    <string name="setup_notifications_why">Shows when your screen is being shared</string>
+    <string name="status_ok">On</string>
+    <string name="status_missing">Off</string>
+    <string name="status_not_needed">Not needed on this Android version</string>
+    <string name="action_open_settings">Turn on</string>
+    <string name="action_grant">Allow</string>
+    <string name="accessibility_hint">Touch control greyed out (\"Restricted setting\")? Tap here for App info, open the ⋮ menu, choose \"Allow restricted settings\", then turn on Oriel under Accessibility → Installed apps.</string>
 
-    <string name="section_connect">Connect</string>
-    <string name="action_scan">Scan QR code</string>
-    <string name="or_enter_code">or type the 6-digit code shown in the car</string>
-    <string name="code_hint">000000</string>
-    <string name="action_connect">Connect</string>
+    <string name="section_connect">Pair</string>
+    <string name="action_scan">Scan the code</string>
+    <string name="or_enter_code">or type the six digits on the screen</string>
+    <string name="code_hint">000 000</string>
+    <string name="action_connect">Pair</string>
 
-    <string name="section_status">Status</string>
+    <string name="status_idle">Ready to pair</string>
     <string name="action_stop">Stop</string>
 
-    <string name="notif_channel">Streaming</string>
-    <string name="notif_title">Streaming to Tesla screen</string>
-    <string name="notif_text">Your screen and audio are being shared.</string>
+    <string name="footer">Peer-to-peer and encrypted end to end. No accounts, nothing stored.</string>
+
+    <string name="notif_channel">Sharing</string>
+    <string name="notif_title">Sharing your screen</string>
+    <string name="notif_text">Oriel is showing this phone on another screen.</string>
 </resources>

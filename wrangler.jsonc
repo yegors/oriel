@@ -5,6 +5,11 @@
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
 
+  // Production domain. Wrangler creates the DNS record and certificate.
+  // workers.dev stays on so APKs built against the old host keep working.
+  "routes": [{ "pattern": "oriel.show", "custom_domain": true }],
+  "workers_dev": true,
+
   // Static page (built by `vite build` into web/dist). Everything that is not
   // listed in run_worker_first is served straight from the asset store, with
   // the headers from web/public/_headers.

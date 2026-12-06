@@ -1,0 +1,470 @@
+/*
+ * Oriel — /app, the download page. Same system as the pairing screen (base.css):
+ * the first screen is the lit wall with the wordmark carved along the bottom, then
+ * platforms, verification and setup on plain black.
+ */
+@import "./base.css";
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body.app-page {
+  min-height: 100%;
+  user-select: text;
+  -webkit-user-select: text;
+  isolation: isolate;
+  /* Without WebGL: a still glow where the window would be. */
+  background:
+    radial-gradient(50vmax 40vmax at 74% 40%, rgba(247, 220, 178, 0.06), transparent 70%),
+    radial-gradient(120vmax 80vmax at 50% 20%, #111110, var(--bg));
+  background-attachment: fixed;
+  animation: fade-in 1100ms var(--ease) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.page {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--pad));
+  margin: 0 auto;
+  padding: 0 var(--pad) clamp(20px, 3vh, 32px);
+}
+
+/* ------------------------------------------------------------------- hero */
+
+.app-hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: clamp(10px, 2.2vh, 28px);
+}
+
+.nav-back {
+  gap: 8px;
+}
+
+.nav-back svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 240ms var(--ease);
+}
+
+.nav-back:hover svg {
+  transform: translateX(-2px);
+}
+
+.app-main {
+  align-self: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(32px, 7vw, 140px);
+  margin-top: clamp(24px, 9vh, 112px);
+}
+
+.app-copy h1,
+.section-head h2 {
+  margin: 22px 0 20px;
+  font-size: clamp(48px, 7.4vw, 104px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+}
+
+.app-copy h1 em,
+.section-head h2 em,
+.spicy em {
+  font-family: var(--serif);
+  font-size: 1.1em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--glow);
+}
+
+.lead {
+  max-width: 30em;
+  margin: 0;
+  color: var(--text-2);
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.6;
+}
+
+.dl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: clamp(28px, 5vh, 44px);
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.btn.is-disabled .btn-icon {
+  display: none;
+}
+
+.meta {
+  margin: 0;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.notice {
+  max-width: 34em;
+  margin: 18px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.app-qr {
+  --w: clamp(156px, min(17vw, 30vh), 232px);
+}
+
+/* The carved wordmark is drawn by the light field; this is the no-WebGL stand-in. */
+.wall-word {
+  display: none;
+}
+
+.no-gl .wall-word {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.3em;
+  margin: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.03);
+  font-family: var(--serif);
+  font-size: min(40vw, 60vh);
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------- sections */
+
+.platforms,
+.verify,
+.setup {
+  padding-top: clamp(96px, 15vh, 168px);
+}
+
+.section-head {
+  display: grid;
+  gap: 0;
+  max-width: 760px;
+}
+
+.section-head h2 {
+  margin: 20px 0 0;
+  font-size: clamp(38px, 5.4vw, 72px);
+}
+
+.sub a {
+  color: var(--text);
+  text-decoration-color: rgba(247, 220, 178, 0.5);
+  text-underline-offset: 3px;
+}
+
+.sub {
+  max-width: 34em;
+  margin: 20px 0 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Platforms: three cells in a hairline grid. */
+.plat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: clamp(48px, 7vh, 80px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.plat {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 3vw, 44px);
+  background: var(--bg);
+}
+
+.plat h3 {
+  margin: 28px 0 12px;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.plat p {
+  margin: 0 0 12px;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.plat-no {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 10px),
+    var(--bg);
+}
+
+.plat-no h3 {
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+}
+
+.spicy {
+  color: var(--text) !important;
+  font-size: clamp(19px, 1.7vw, 22px) !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin: 0 !important;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-2) !important;
+  font-family: var(--mono);
+  font-size: 10.5px !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1 !important;
+}
+
+.badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.badge-yes i {
+  background: #9bd3a5;
+  box-shadow: 0 0 8px rgba(155, 211, 165, 0.6);
+}
+
+.badge-no i {
+  background: transparent;
+  border: 1px solid var(--text-3);
+}
+
+.ticks {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 18px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ticks li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+
+.ticks li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 1px;
+  background: var(--glow);
+  transform: translateY(-3px);
+}
+
+/* Verify: the hash, large and calm. */
+.hash-card {
+  display: grid;
+  gap: 14px;
+  margin-top: clamp(40px, 6vh, 64px);
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.hash-label {
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.hash-value {
+  color: var(--text);
+  font: 300 clamp(15px, 1.9vw, 24px) / 1.6 var(--mono);
+  letter-spacing: 0.02em;
+  word-spacing: 0.2em;
+  word-break: break-word;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+/* Setup: ruled grid of steps. */
+.setup-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px clamp(28px, 3vw, 48px);
+  margin: clamp(48px, 7vh, 80px) 0 0;
+  padding: 0;
+}
+
+.setup-steps li {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.setup-steps h3 {
+  margin: 14px 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.setup-steps p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.step-n {
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.step-then {
+  border-top-color: var(--glow) !important;
+}
+
+.step-then .step-n {
+  color: var(--glow);
+}
+
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: clamp(96px, 14vh, 160px);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.site-foot .wordmark {
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------------ reveal */
+
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 1000ms var(--ease),
+    transform 1000ms var(--ease);
+}
+
+.reveal-ready .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  body.app-page {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 1000px) {
+  .plat-grid,
+  .setup-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plat-grid .plat:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-qr {
+    align-items: flex-start;
+  }
+
+  .on-phone .dl .btn {
+    width: 100%;
+  }
+
+  .plat-grid,
+  .setup-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

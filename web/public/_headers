@@ -9,9 +9,9 @@
   X-Frame-Options: DENY
 
 # Android app download (copied into web/dist by scripts/copy-apk.mjs).
-/tesla-phone.apk
+/oriel.apk
   Content-Type: application/vnd.android.package-archive
-  Content-Disposition: attachment; filename="tesla-phone.apk"
+  Content-Disposition: attachment; filename="oriel.apk"
   Cache-Control: public, max-age=300, must-revalidate
 
 /apk.json

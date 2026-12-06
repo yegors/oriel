@@ -1,8 +1,21 @@
 {
-  "name": "tesla-phone",
-  "version": "0.1.0",
+  "name": "oriel",
+  "version": "0.2.0",
+  "description": "Your phone, on any screen: mirror and control an Android phone from any browser, peer to peer.",
+  "homepage": "https://oriel.show",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yegors/oriel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yegors/oriel/issues"
+  },
+  "license": "MIT",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "build": "vite build && node scripts/copy-apk.mjs",
     "dev": "npm run build && wrangler dev",

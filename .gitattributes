@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.bat   text eol=crlf
+gradlew text eol=lf
+
+*.jar   binary
+*.apk   binary
+*.png   binary
+*.jpg   binary
+*.webp  binary
+*.ico   binary
+*.ttf   binary
+*.woff2 binary
+
+package-lock.json linguist-generated

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Copies the newest prebuilt Android APK into web/dist so the site can serve it
- * at /tesla-phone.apk, and writes web/dist/apk.json with its size, SHA-256 and
+ * at /oriel.apk, and writes web/dist/apk.json with its size, SHA-256 and
  * build time (read by the /app download page).
  *
  * Candidates (newest mtime wins):
  *   android/app/build/outputs/apk/debug/app-debug.apk
- *   dist/tesla-phone.apk
+ *   dist/oriel.apk
  *
  * No APK → skip with a note (the download page then shows "not available").
  * Workers static assets cap each file at 25 MiB → fail the build if it's bigger.
@@ -19,13 +19,13 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "web", "dist");
-const outApk = join(outDir, "tesla-phone.apk");
+const outApk = join(outDir, "oriel.apk");
 const outMeta = join(outDir, "apk.json");
 const MAX_BYTES = 25 * 1024 * 1024; // Workers static assets: 25 MiB per file
 
 const candidates = [
   join(root, "android", "app", "build", "outputs", "apk", "debug", "app-debug.apk"),
-  join(root, "dist", "tesla-phone.apk"),
+  join(root, "dist", "oriel.apk"),
 ]
   .filter((p) => existsSync(p))
   .map((p) => ({ path: p, stat: statSync(p) }))
@@ -39,7 +39,7 @@ rmSync(outMeta, { force: true });
 
 const src = candidates[0];
 if (!src) {
-  console.warn("[copy-apk] No APK found (build the Android app or put one at dist/tesla-phone.apk). Skipping; /app will show 'not available'.");
+  console.warn("[copy-apk] No APK found (build the Android app or put one at dist/oriel.apk). Skipping; /app will show 'not available'.");
   process.exit(0);
 }
 
@@ -59,5 +59,5 @@ const meta = { size, sha256, builtAt: new Date(src.stat.mtimeMs).toISOString() }
 writeFileSync(outMeta, JSON.stringify(meta, null, 2) + "\n");
 
 console.log(
-  `[copy-apk] ${relative(root, src.path)} → web/dist/tesla-phone.apk (${(size / 1048576).toFixed(1)} MiB, sha256 ${sha256.slice(0, 12)}…)`,
+  `[copy-apk] ${relative(root, src.path)} → web/dist/oriel.apk (${(size / 1048576).toFixed(1)} MiB, sha256 ${sha256.slice(0, 12)}…)`,
 );

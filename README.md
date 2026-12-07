@@ -143,7 +143,7 @@ Bug reports, device reports and pull requests are all welcome. Start with [CONTR
 
 ## License
 
-[MIT](LICENSE). The bundled typefaces, Geist and Instrument Serif, are under the SIL Open Font License.
+[MIT](LICENSE). The bundled typefaces, Geist, Geist Mono and Instrument Serif, are under the SIL Open Font License 1.1 ([Geist](web/public/fonts/OFL-Geist.txt), [Instrument Serif](web/public/fonts/OFL.txt)), in `web/public/fonts` and `android/app/src/main/res/font`.
 
 <br />
 

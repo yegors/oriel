@@ -67,4 +67,4 @@ Real-world runs, newest last. Add yours: phone, Android version, screen, network
 | 2026-12-04 | S25 → Tesla browser | ❌ Paired, then stuck connecting with no video → the connecting screen now shows the failing step and live stats (D18) |
 | 2026-12-05 | S25 → Tesla, with the D18 screen | ❌ ICE stuck in `checking` for 30 s with STUN only → enabled Cloudflare TURN |
 | 2026-12-05 | S25 → Tesla, with TURN | ✅ Works. The Tesla browser can't reach peers on the local network even on shared Wi-Fi, so TURN is required there in every setup |
-| 2026-12-07 | S25 → Tesla, car moving | ✅ Video keeps playing on the canvas while driving, audio in sync, responsive |
+| 2026-12-07 | S25 → Tesla, car moving | ✅ Video keeps playing on the canvas while driving, audio in sync, responsive. Typing through the Tesla keyboard works |

@@ -16,7 +16,7 @@ Where Oriel is, and where it's going. Ideas and votes are welcome in [issues](ht
 | Internal audio in stereo, with a manual A/V sync control | ✅ |
 | Live touch: strokes follow the finger, multi-touch, long press | 🧪 |
 | Back, Home, Recents, Notifications and volume from the screen | 🧪 |
-| Typing through the screen's own keyboard | 🧪 |
+| Typing through the screen's own keyboard | ✅ |
 | Survives signaling drops while the direct link is up | 🧪 |
 | A connecting screen that diagnoses itself when something fails | ✅ |
 | Rotation, including fullscreen video | 🧪 |

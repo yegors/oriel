@@ -135,7 +135,7 @@ Yes. It's one Cloudflare Worker on the free plan. <a href="docs/DEVELOPMENT.md">
 
 ## Project status
 
-Oriel is young (v0.2). It has been tested with a Samsung Galaxy S25 on a Tesla and on desktop Chrome. Playback in a moving car and the keyboard bridge still need real-world testing, and other phones and screens should work but haven't been tried yet. Reports are very welcome. What's next is in the [roadmap](docs/ROADMAP.md), and what changed is in the [changelog](CHANGELOG.md).
+Oriel is young (v0.2). It's been used with a Samsung Galaxy S25 on a Tesla and on desktop Chrome. In a moving Tesla, video keeps playing, sound stays in sync, and it's snappy. Typing through the screen's keyboard still needs more real-world testing, and other phones and screens should work but haven't been tried yet. Reports are very welcome. What's next is in the [roadmap](docs/ROADMAP.md), and what changed is in the [changelog](CHANGELOG.md).
 
 ## Contributing
 

@@ -14,6 +14,11 @@ updates:
     groups:
       android:
         patterns: ["*"]
+    # Major Android toolchain upgrades (AGP, Gradle, OkHttp) need a migration and a
+    # test on a real phone, so they're done by hand.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

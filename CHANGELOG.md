@@ -4,6 +4,9 @@ All notable changes to Oriel. The format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+- A social card: links to oriel.show now show a preview image in Slack, X, iMessage and other apps.
+
 ## [0.2.1] - 2026-12-06
 
 Security fixes from a review before the repository went public.

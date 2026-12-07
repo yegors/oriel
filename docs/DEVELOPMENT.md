@@ -105,22 +105,24 @@ signalHost=oriel.show
 Set it to your host if you run your own server (it can also be changed in the app). Then build:
 
 ```bash
-cd android && ./gradlew assembleDebug
+cd android && ./gradlew assembleRelease
 ```
 
-The APK lands at `android/app/build/outputs/apk/debug/app-debug.apk`. Install it with `adb install -r <apk>`, or send the file to the phone and open it there.
+The APK lands at `android/app/build/outputs/apk/release/app-release.apk`. Install it with `adb install -r <apk>`, or send the file to the phone and open it there.
+
+Use `./gradlew assembleDebug` while developing. **Never publish a debug build:** it is debuggable over USB and logs pairing codes and SDP. Only release builds are bundled into the site.
 
 - **App id:** `show.oriel`, minimum Android 10 (API 29), arm64 only.
-- **Signing:** builds use the debug keystore for now (see [DECISIONS.md](DECISIONS.md), D8). A proper release key is on the [roadmap](ROADMAP.md).
+- **Signing:** release builds are signed with the debug keystore for now (see [DECISIONS.md](DECISIONS.md), D8). A proper release key is on the [roadmap](ROADMAP.md).
 - **Without Android Studio:** point `android/local.properties` at your SDK (`sdk.dir=/path/to/android-sdk`) and set `JAVA_HOME` to a JDK 17.
 - **Phone setup:** sideloaded accessibility services need *Allow restricted settings* on Android 13 and newer. The full one-time setup, including Samsung's Auto Blocker, is in [TESTING.md](TESTING.md#0-one-time-phone-setup-samsung-galaxy).
 
-**Bundling the APK into the site.** `npm run build` runs [`scripts/copy-apk.mjs`](../scripts/copy-apk.mjs), which copies the newest of `android/app/build/outputs/apk/debug/app-debug.apk` and `dist/oriel.apk` into the site as `/oriel.apk`, and writes `/apk.json` with its size, SHA-256 and build time for the download page. With no APK it skips, and the download page says the app isn't available.
+**Bundling the APK into the site.** `npm run build` runs [`scripts/copy-apk.mjs`](../scripts/copy-apk.mjs), which copies the newest of `android/app/build/outputs/apk/release/app-release.apk` and `dist/oriel.apk` into the site as `/oriel.apk`, and writes `/apk.json` with its size, SHA-256 and build time for the download page. With no APK it skips, and the download page says the app isn't available.
 
 ## Release checklist
 
 1. Bump `versionCode` and `versionName` in [`android/app/build.gradle.kts`](../android/app/build.gradle.kts) and `version` in [`package.json`](../package.json).
-2. Build the APK, run through the desk test in [TESTING.md](TESTING.md), and copy the APK to `dist/oriel.apk`.
+2. Build the APK with `assembleRelease`, run through the desk test in [TESTING.md](TESTING.md), and copy the APK to `dist/oriel.apk`.
 3. Update [CHANGELOG.md](../CHANGELOG.md).
 4. `npm run deploy`, then check that the SHA-256 on `/app` matches the file you built.
 5. Tag the release (`git tag v0.2.0 && git push --tags`) and attach the APK to a GitHub release.

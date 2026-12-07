@@ -122,3 +122,12 @@ Cost rules for the light field, because the car's GPU also decodes the video: ha
 - **Type:** Geist and Geist Mono (SIL OFL, self-hosted) replace the system fonts on the site and in the app; Instrument Serif stays for the wordmark and accents. Tokens move to `web/src/base.css`, shared by both pages.
 - **Open source under MIT.** The README is for people; building, deploying and debugging live in `docs/DEVELOPMENT.md`. Community files (CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, CHANGELOG), issue templates and CI (typecheck, site build, Worker dry run, APK build) are in place. `docs/PHASES.md` becomes `docs/ROADMAP.md`.
 **Consequences:** D19's palette is refined (bg `#0a0a0a`, text `#f3f1ed`, glow `#f7dcb2`, accent `#f1b46e`, paper `#f4f2ee`) and its arched-window mark stays for icons. Security reports go through GitHub private advisories. The Worker is still named `tesla-phone` (see D19).
+
+### D21 — Security review before going public (2026-12-06)
+**Context:** A review before the repository went public found four problems: the published APK was a debug build; Workers invocation logs stored every request URL, and `/ws/phone` URLs carry the pairing code and phone model; the join rate limit was keyed on single IP addresses, which IPv6 makes free to rotate, and new screen codes had no limit at all; and the threat model called TURN abuse mitigated when anyone can script a pairing.
+**Decision:**
+- Publish only release builds (`assembleRelease`, still signed with the D8 key so installs update in place). `scripts/copy-apk.mjs` no longer bundles debug APKs.
+- `observability.logs.invocation_logs: false`. Errors and warnings are still logged, and they never contain codes or SDP.
+- Rate limits are keyed per network: the IPv4 address, or the IPv6 /64. Joins: 10 a minute. New screen codes: 30 a minute.
+- TURN credentials keep their 24 h TTL. A session can't outlive its credentials, and a shorter TTL wouldn't stop an attacker who just pairs again. The rate limits and a billing alert are the controls, and the docs now say so.
+**Consequences:** Many people behind one carrier NAT address share a limit, but 10 joins and 30 codes a minute leave plenty of room. Release builds keep logging at info level and above, which never includes codes or SDP.

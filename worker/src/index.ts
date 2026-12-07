@@ -15,6 +15,7 @@ export interface Env {
   ASSETS: Fetcher;
   ROOMS: DurableObjectNamespace;
   JOIN_LIMITER: RateLimit;
+  SCREEN_LIMITER: RateLimit;
   TURN_KEY_ID?: string;
   TURN_KEY_API_TOKEN?: string;
 }
@@ -75,6 +76,23 @@ function sanitizeDevice(raw: string | null): string {
   return raw.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, "").trim().slice(0, 64).trim();
 }
 
+/**
+ * Rate-limit key for a client: the IPv4 address, or the /64 network of an IPv6 address.
+ * One IPv6 subscriber usually holds a whole /64 (2^64 addresses), so limiting single
+ * IPv6 addresses would limit nothing.
+ */
+export function clientKey(ip: string | null): string {
+  if (!ip) return "unknown";
+  if (!ip.includes(":")) return ip;
+  const v4 = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(ip);
+  if (v4) return v4[1]!;
+  const [head = "", tail] = ip.toLowerCase().split("::", 2);
+  const front = head ? head.split(":") : [];
+  const back = tail ? tail.split(":") : [];
+  const groups = tail === undefined ? front : [...front, ...Array(Math.max(0, 8 - front.length - back.length)).fill("0"), ...back];
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
+
 function isWebSocketUpgrade(req: Request): boolean {
   return req.headers.get("Upgrade")?.toLowerCase() === "websocket";
 }
@@ -82,6 +100,9 @@ function isWebSocketUpgrade(req: Request): boolean {
 async function handleScreen(req: Request, env: Env, url: URL): Promise<Response> {
   if (req.headers.get("Origin") !== url.origin) return text(403, "forbidden");
   if (!isWebSocketUpgrade(req)) return text(426, "websocket upgrade required");
+
+  const { success } = await env.SCREEN_LIMITER.limit({ key: clientKey(req.headers.get("CF-Connecting-IP")) });
+  if (!success) return text(429, "too many attempts");
 
   for (let i = 0; i < MAX_ALLOC_TRIES; i++) {
     const code = randomCode();
@@ -103,8 +124,7 @@ async function handlePhone(req: Request, env: Env, url: URL): Promise<Response> 
   if (!CODE_RE.test(code)) return text(400, "bad code");
   if (!isWebSocketUpgrade(req)) return text(426, "websocket upgrade required");
 
-  const ip = req.headers.get("CF-Connecting-IP") ?? "unknown";
-  const { success } = await env.JOIN_LIMITER.limit({ key: ip });
+  const { success } = await env.JOIN_LIMITER.limit({ key: clientKey(req.headers.get("CF-Connecting-IP")) });
   if (!success) return text(429, "too many attempts");
 
   const device = sanitizeDevice(url.searchParams.get("device"));

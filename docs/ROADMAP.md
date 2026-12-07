@@ -12,11 +12,11 @@ Where Oriel is, and where it's going. Ideas and votes are welcome in [issues](ht
 | Signaling on a Cloudflare Worker + Durable Object, no storage | ✅ |
 | Cloudflare TURN relay for networks that need it | ✅ |
 | Phone screen to any browser over WebRTC, hardware H.264 up to 60 fps | ✅ |
-| Canvas rendering with no `<video>` element, for car browsers | 🧪 in a moving car |
+| Canvas rendering with no `<video>` element, for car browsers: plays in a moving Tesla | ✅ |
 | Internal audio in stereo, with a manual A/V sync control | ✅ |
 | Live touch: strokes follow the finger, multi-touch, long press | 🧪 |
 | Back, Home, Recents, Notifications and volume from the screen | 🧪 |
-| Typing through the screen's own keyboard | 🧪 |
+| Typing through the screen's own keyboard | ✅ |
 | Survives signaling drops while the direct link is up | 🧪 |
 | A connecting screen that diagnoses itself when something fails | ✅ |
 | Rotation, including fullscreen video | 🧪 |

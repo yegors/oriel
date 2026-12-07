@@ -5,7 +5,7 @@ Oriel has no automated end-to-end test yet: a phone, a screen and a network are 
 ## 0. One-time phone setup (Samsung Galaxy)
 
 1. **Turn off Auto Blocker**, or Samsung refuses to install sideloaded APKs. Go to Settings → Security and privacy → Auto Blocker → Off. You can turn it back on after installing.
-2. Install the APK. Send `dist/oriel.apk` or the download from `/app` (also at `android/app/build/outputs/apk/debug/app-debug.apk`) to the phone (Quick Share, Google Drive, email or USB), open it, and allow "Install unknown apps" for whatever app you opened it with.
+2. Install the APK. Send `dist/oriel.apk` or the download from `/app` (also at `android/app/build/outputs/apk/release/app-release.apk` after a release build) to the phone (Quick Share, Google Drive, email or USB), open it, and allow "Install unknown apps" for whatever app you opened it with.
 3. Open **Oriel**. The **Server** field should show `oriel.show` (or your own host). QR codes for any other host are rejected. If the pre-rename **Tesla Phone** app is installed, uninstall it (different app id, `app.teslaphone`).
 4. **Enable the accessibility service.** Android blocks this for sideloaded apps at first:
    - Tap *Enable accessibility*. If the switch is greyed out ("Restricted setting"), do the rest of this step.
@@ -48,7 +48,7 @@ Oriel has no automated end-to-end test yet: a phone, a screen and a network are 
 | Symptom | Likely cause |
 |---|---|
 | App says "Code invalid or expired" | The code is older than 60 s, or another phone already used it. Refresh the page. |
-| "Too many attempts" | Over the per-IP join rate limit (10/min). Wait a minute. |
+| "Too many attempts" | Over the join rate limit (10 a minute per network). Wait a minute. |
 | Pairs, but no video ever arrives | Read the connecting screen: the red step is where it stopped, and the stats block shows why. **Network path (ICE)** failing means both sides are on LTE behind carrier NAT: configure TURN (see [DEVELOPMENT.md](DEVELOPMENT.md#deploy-to-cloudflare)) or use the hotspot. **Video decodes** failing on H.264 switches the next try to VP8 automatically (`?codec=auto` resets it). **Picture drawn** failing means the page can't paint decoded frames: try `?render=video`. |
 | Video is black for one app only | That app sets `FLAG_SECURE` (Netflix, banking). Expected. |
 | No audio for one app only | That app opts out of playback capture. Expected. |

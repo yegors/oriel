@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * Copies the newest prebuilt Android APK into web/dist so the site can serve it
+ * Copies the newest prebuilt release APK into web/dist so the site can serve it
  * at /oriel.apk, and writes web/dist/apk.json with its size, SHA-256 and
  * build time (read by the /app download page).
  *
  * Candidates (newest mtime wins):
- *   android/app/build/outputs/apk/debug/app-debug.apk
+ *   android/app/build/outputs/apk/release/app-release.apk
  *   dist/oriel.apk
  *
+ * Debug builds are never bundled: they are debuggable and log pairing codes.
  * No APK → skip with a note (the download page then shows "not available").
  * Workers static assets cap each file at 25 MiB → fail the build if it's bigger.
  * Runs after `vite build` (which empties web/dist).
@@ -24,7 +25,7 @@ const outMeta = join(outDir, "apk.json");
 const MAX_BYTES = 25 * 1024 * 1024; // Workers static assets: 25 MiB per file
 
 const candidates = [
-  join(root, "android", "app", "build", "outputs", "apk", "debug", "app-debug.apk"),
+  join(root, "android", "app", "build", "outputs", "apk", "release", "app-release.apk"),
   join(root, "dist", "oriel.apk"),
 ]
   .filter((p) => existsSync(p))
@@ -39,7 +40,7 @@ rmSync(outMeta, { force: true });
 
 const src = candidates[0];
 if (!src) {
-  console.warn("[copy-apk] No APK found (build the Android app or put one at dist/oriel.apk). Skipping; /app will show 'not available'.");
+  console.warn("[copy-apk] No APK found (run ./gradlew assembleRelease in android/, or put a release APK at dist/oriel.apk). Skipping; /app will show 'not available'.");
   process.exit(0);
 }
 

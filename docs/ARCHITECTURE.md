@@ -19,7 +19,7 @@ Wire formats live in [PROTOCOL.md](PROTOCOL.md). Why things are the way they are
 
 ### Cloudflare (`worker/`, `web/`, `wrangler.jsonc`)
 - **Static assets**: the screen page (`web/`, built by Vite into `web/dist`), served by Workers static assets with strict security headers (`web/public/_headers`).
-- **Worker** (`worker/src/index.ts`): routes `/ws/screen` and `/ws/phone`, checks Origin headers, rate-limits joins per IP, allocates random 6-digit codes, and forwards WebSocket upgrades to the Durable Object.
+- **Worker** (`worker/src/index.ts`): routes `/ws/screen` and `/ws/phone`, checks Origin headers, rate-limits new codes and joins per network (an IPv4 address or an IPv6 /64), allocates random 6-digit codes, and forwards WebSocket upgrades to the Durable Object.
 - **Durable Object `PairingRoom`** (`worker/src/room.ts`): one instance per code. Holds the `WAITING → PAIRED → CLOSED` state and a 60 s expiry alarm. It relays offer/answer/ICE messages between exactly two sockets. It uses the WebSocket Hibernation API, so an idle paired session costs nothing. It deletes its storage when it closes.
 - **TURN** (optional): Cloudflare Realtime TURN. Credentials are minted by the Worker only at pairing time, with a 24 h TTL.
 
@@ -63,12 +63,12 @@ On mobile data with no shared network, the stream goes phone uplink → internet
 | Threat | Mitigation |
 |---|---|
 | Someone eavesdrops on the stream | WebRTC DTLS-SRTP end to end. Cloudflare and TURN only see ciphertext. |
-| Someone guesses a code | 10⁶ space, 60 s lifetime, single use, 10 join attempts/min per IP, room locks after the first join. The worst case is a stranger's phone showing up on your screen. They gain nothing on your phone. |
+| Someone guesses a code | 10⁶ space, 60 s lifetime, single use, 10 join attempts/min per network (IPv4 address or IPv6 /64; one IPv6 subscriber holds a whole /64), room locks after the first join. The worst case is a stranger's phone showing up on your screen. They gain nothing on your phone. |
 | A malicious QR sends the app to a hostile server | The app accepts only `https://<configured host>/p/<6 digits>`, an exact host match, and blocks cleartext traffic. |
 | Remote input when no session is running | `InputService` hard-gates on an active session. A persistent notification with Stop, plus Android's screen-share indicator. |
 | XSS on the page leads to phone control | Strict CSP (`script-src 'self'`, no inline code, no third-party JS), `frame-ancestors 'none'`, HSTS, nosniff. |
 | Other websites drive the signaling | Origin check on `/ws/screen` and `/ws/phone`. |
-| TURN quota abuse | Credentials are minted only after a successful pairing, with a 24 h TTL. |
-| Data retention | None. No accounts, no database. DO state is ephemeral and deleted on close, and codes and SDP are never logged. |
+| TURN quota abuse | Credentials are minted only after a successful pairing, which is rate-limited per network, with a 24 h TTL (a session can't outlive its credentials, so this can't be much shorter). Partial: the protocol is open, so a script can pair with itself and collect credentials. A billing alert on the TURN key catches abuse. |
+| Data retention | None. No accounts, no database. DO state is ephemeral and deleted on close. Invocation logs are off (`wrangler.jsonc`), because request URLs carry the code; only errors are logged, and never codes or SDP. Published APKs are release builds, which don't log them either. |
 
 Residual risk: whoever holds the paired browser tab fully controls the phone. Only pair with screens you can see. A compromised signaling server could in theory man-in-the-middle the connection. Short-code verification of the DTLS fingerprints is a possible later hardening step (see the [roadmap](ROADMAP.md)).

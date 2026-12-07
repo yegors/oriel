@@ -4,6 +4,15 @@ All notable changes to Oriel. The format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-06
+
+Security fixes from a review before the repository went public.
+
+### Security
+- The published APK is now a release build. 0.2.0 was a debug build: debuggable over USB, and it wrote pairing codes and connection details to the phone's log.
+- Rate limits now apply per network (an IPv4 address or an IPv6 /64) instead of per single address, which IPv6 made trivial to rotate. Requests for new pairing codes are limited too.
+- The server no longer keeps request logs, which contained pairing codes and phone models. Only errors are logged.
+
 ## [0.2.0] - 2026-12-06
 
 The project is now **Oriel**, at [oriel.show](https://oriel.show), and open source.
@@ -27,6 +36,7 @@ The project is now **Oriel**, at [oriel.show](https://oriel.show), and open sour
 
 First working version, as **Tesla Phone**: pair with a code or QR, mirror the phone's screen and sound to the Tesla browser, and control it by touch.
 
-[Unreleased]: https://github.com/yegors/oriel/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/yegors/oriel/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/yegors/oriel/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/yegors/oriel/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/yegors/oriel/releases/tag/v0.1.0
